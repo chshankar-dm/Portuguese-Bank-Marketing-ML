@@ -1,0 +1,59 @@
+{
+  "project": "PRCP-1000 Portuguese Bank Marketing",
+  "created": "2026-12-17 17:10",
+  "selected_model": "Random Forest",
+  "selection_rule": "highest 5-fold CV PR-AUC on the training split",
+  "best_parameters": {
+    "clf__class_weight": "balanced_subsample",
+    "clf__max_depth": 14,
+    "clf__min_samples_leaf": 5
+  },
+  "feature_configuration": {
+    "add_engineered": false,
+    "drop_redundant_macro": false
+  },
+  "decision_threshold": 0.61,
+  "input_features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed"
+  ],
+  "excluded_features": [
+    "duration"
+  ],
+  "training_rows": 32940,
+  "test_rows": 8236,
+  "test_metrics_at_threshold": {
+    "Threshold": 0.61,
+    "Accuracy": 0.8822243807673628,
+    "Precision": 0.4810126582278481,
+    "Recall": 0.5732758620689655,
+    "F1": 0.5231071779744346,
+    "Balanced Acc": 0.7473659003831418,
+    "ROC-AUC": 0.8134355890096825,
+    "PR-AUC": 0.48974035883374384
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "note": "Score only pre-call features (no duration). Re-validate threshold on recent data before deployment."
+}
